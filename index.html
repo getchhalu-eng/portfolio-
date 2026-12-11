@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Getachew Haylu | Academic & Developer Portfolio</title>
+    <style>
+        :root {
+            --bg: #f4f7fb;
+            --surface: #ffffff;
+            --alt-bg: #eef2f7;
+            --text: #1e293b;
+            --muted: #475569;
+            --primary: #0f4c81;
+            --primary-dark: #093256;
+            --accent: #0284c7;
+            --border: #e2e8f0;
+            --shadow: 0 8px 24px rgba(15, 76, 129, 0.08);
+        }
+
+        body.dark {
+            --bg: #0b1120;
+            --surface: #1e293b;
+            --alt-bg: #111827;
+            --text: #f1f5f9;
+            --muted: #cbd5e1;
+            --primary: #38bdf8;
+            --primary-dark: #0284c7;
+            --accent: #7dd3fc;
+            --border: #334155;
+            --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            font-size: 16px;
+            line-height: 1.65;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1050px;
+            margin: 0 auto;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: var(--surface);
+            border-bottom: 1px solid var(--border);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+        }
+
+        .nav-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.9rem 0;
+        }
+
+        .logo {
+            font-size: 1.3rem;
+            font-weight: 800;
+            text-decoration: none;
+            color: var(--text);
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        nav {
+            display: flex;
+            gap: 1.3rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 600;
+            font-size: 0.98rem;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        #theme-toggle, #menu-btn {
+            background: var(--alt-bg);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0.45rem 0.65rem;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        #menu-btn {
+            display: none;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #0f4c81 0%, #0284c7 100%);
+            color: #ffffff;
+            padding: 4rem 0;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 740px;
+        }
+
+        .avatar-box {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 3px solid #ffffff;
+            overflow: hidden;
+            margin: 0 auto 1rem;
+            background: rgba(255, 255, 255, 0.18);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+        }
+
+        .avatar-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 20%;
+            display: block;
+        }
+
+        .pill {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.18);
+            padding: 0.35rem 0.9rem;
+            border-radius: 999px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 0.85rem;
+        }
+
+        .hero h1 {
+            font-size: 2.3rem;
+            margin-bottom: 0.45rem;
+        }
+
+        .subtitle {
+            font-size: 1.08rem;
+            opacity: 0.95;
+            margin-bottom: 0.95rem;
+            font-weight: 500;
+        }
+
+        .hero-desc {
+            font-size: 1rem;
+            opacity: 0.94;
+            margin-bottom: 1.65rem;
+        }
+
+        .hero-actions, .contact-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.75rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            text-decoration: none;
+            padding: 0.68rem 1.2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: transform 0.15s ease, opacity 0.2s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            opacity: 0.95;
+        }
+
+        .btn-linkedin { background-color: #0a66c2; color: #ffffff; }
+        .btn-telegram { background-color: #0088cc; color: #ffffff; }
+        .btn-gmail { background-color: #ea4335; color: #ffffff; }
+
+        .section {
+            padding: 3.5rem 0;
+        }
+
+        .alt-bg {
+            background-color: var(--alt-bg);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 1.7rem;
+            margin-bottom: 2rem;
+            color: var(--primary);
+        }
+
+        .about-grid, .grid-3 {
+            display: grid;
+            gap: 1.3rem;
+        }
+
+        .about-grid {
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        }
+
+        .grid-3 {
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        }
+
+        .card {
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.45rem;
+            box-shadow: var(--shadow);
+        }
+
+        .card h3, .card h4 {
+            margin-bottom: 0.6rem;
+            color: var(--text);
+        }
+
+        .card p {
+            color: var(--muted);
+            font-size: 1rem;
+        }
+
+        .project-card .tag {
+            display: inline-block;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--accent);
+            background: rgba(2, 132, 199, 0.12);
+            padding: 0.22rem 0.65rem;
+            border-radius: 6px;
+            margin-bottom: 0.65rem;
+        }
+
+        .project-card .stack {
+            margin-top: 0.85rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .card-link {
+            display: inline-block;
+            margin-top: 0.85rem;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: var(--accent);
+        }
+
+        .contact-wrap {
+            text-align: center;
+            max-width: 720px;
+        }
+
+        .contact-wrap p {
+            color: var(--muted);
+            font-size: 1rem;
+            margin-bottom: 1.4rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.5rem 1rem;
+            background-color: var(--surface);
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 0.92rem;
+        }
+
+        @media (max-width: 768px) {
+            #menu-btn {
+                display: inline-block;
+            }
+
+            nav {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background-color: var(--surface);
+                border-bottom: 1px solid var(--border);
+                flex-direction: column;
+                padding: 1rem 5%;
+                gap: 0.95rem;
+            }
+
+            nav.active {
+                display: flex;
+            }
+
+            .hero {
+                padding: 3rem 0;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-wrapper">
+            <a href="#" class="logo">Getachew<span>.dev</span></a>
+            <div class="nav-right">
+                <nav id="nav-menu">
+                    <a href="#about">About</a>
+                    <a href="#courses">Courses</a>
+                    <a href="#projects">Projects</a>
+                    <a href="#contact">Contact</a>
+                </nav>
+                <button id="theme-toggle" aria-label="Toggle Dark Mode">🌙</button>
+                <button id="menu-btn" aria-label="Toggle Menu">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-content">
+            <div class="avatar-box">
+                <img src="1796074614863.jpg" alt="Getachew Haylu" class="avatar-img">
+            </div>
+            <span class="pill">BSc Computing & Information Systems • Class of 2027</span>
+            <h1>Getachew Haylu</h1>
+            <p class="subtitle">3rd-Year University Student • Web Developer • Digital Creator</p>
+            <p class="hero-desc">
+                Based in Gondar, Ethiopia. Focused on database modeling, software development, and human-computer interaction—turning practical constraints into working digital solutions.
+            </p>
+            <div class="hero-actions">
+                <a href="https://www.linkedin.com/in/getachew-hailu-10b281406" target="_blank" rel="noopener noreferrer" class="btn btn-linkedin">💼 LinkedIn</a>
+                <a href="https://t.me/Getachew213" target="_blank" rel="noopener noreferrer" class="btn btn-telegram">✈️ Telegram</a>
+                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=getchhalu@gmail.com" target="_blank" rel="noopener noreferrer" class="btn btn-gmail">✉️ Gmail</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="section">
+        <div class="container">
+            <h2 class="section-title">Academic Profile & Reflection</h2>
+            <div class="about-grid">
+                <div class="card">
+                    <h3>Academic Summary</h3>
+                    <p>
+                        I am a 3rd-year undergraduate student specializing in Computing and Information Systems. My coursework and self-directed projects center on building accessible web applications, designing relational databases, and developing practical software tools.
+                    </p>
+                </div>
+                <div class="card">
+                    <h3>Learning Philosophy</h3>
+                    <p>
+                        I connect classroom theory directly with hands-on software engineering—systematically testing edge cases, refining validation rules, and optimizing mobile usability to build reliable tools.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="courses" class="section alt-bg">
+        <div class="container">
+            <h2 class="section-title">Core Academic Courses</h2>
+            <div class="grid-3">
+                <div class="card">
+                    <h4>DBMS & SQL</h4>
+                    <p>Relational database modeling, ER diagrams, query optimization, and structured data organization.</p>
+                </div>
+                <div class="card">
+                    <h4>Information Systems</h4>
+                    <p>System analysis, requirements gathering, workflow modeling, and organizational data flow.</p>
+                </div>
+                <div class="card">
+                    <h4>Python Programming</h4>
+                    <p>Algorithmic problem-solving, clean code architecture, and foundational scripting.</p>
+                </div>
+                <div class="card">
+                    <h4>Computer Networks</h4>
+                    <p>Data communication protocols, network architecture, and reliable data transmission.</p>
+                </div>
+                <div class="card">
+                    <h4>Human-Computer Interaction</h4>
+                    <p>User-centered interface design, mobile-first usability, and accessibility standards.</p>
+                </div>
+                <div class="card">
+                    <h4>Natural Language Processing</h4>
+                    <p>Text processing fundamentals, language data analysis, and computational linguistics.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="section">
+        <div class="container">
+            <h2 class="section-title">Academic & Applied Projects</h2>
+            <div class="grid-3">
+                <div class="card project-card">
+                    <span class="tag">Web Application</span>
+                    <h3>Global Ethio Blood Donation</h3>
+                    <p>
+                        A bilingual (Amharic & English) mobile-friendly platform connecting blood donors and requesters with filtering and admin workflows.
+                    </p>
+                    <p class="stack">HTML5 • CSS3 • JS • Firebase • Netlify</p>
+                    <a href="https://ethio-blood-donation-app.netlify.app" target="_blank" rel="noopener noreferrer" class="card-link">Live Demo ↗</a>
+                </div>
+
+                <div class="card project-card">
+                    <span class="tag">Digital Media</span>
+                    <h3>Short-Form Educational Stories</h3>
+                    <p>
+                        Structured scripts and engaging narratives crafted for YouTube Shorts, TikTok, and Facebook audiences.
+                    </p>
+                    <p class="stack">Scriptwriting • Creative Storytelling</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section alt-bg">
+        <div class="container contact-wrap">
+            <h2 class="section-title">Academic & Professional Contact</h2>
+            <p>Reach out for academic collaboration, project discussions, or software development opportunities.</p>
+            <div class="contact-buttons">
+                <a href="https://www.linkedin.com/in/getachew-hailu-10b281406" target="_blank" rel="noopener noreferrer" class="btn btn-linkedin">💼 LinkedIn</a>
+                <a href="https://t.me/Getachew213" target="_blank" rel="noopener noreferrer" class="btn btn-telegram">✈️ @Getachew213</a>
+                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=getchhalu@gmail.com" target="_blank" rel="noopener noreferrer" class="btn btn-gmail">✉️ Gmail (getchhalu@gmail.com)</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Getachew Haylu • Gondar, Ethiopia</p>
+            <script>
+        const themeToggle = document.getElementById("theme-toggle");
+        const menuBtn = document.getElementById("menu-btn");
+        const navMenu = document.getElementById("nav-menu");
+
+        if (localStorage.getItem("theme") === "dark") {
+            document.body.classList.add("dark");
+            themeToggle.textContent = "☀️";
+        }
+
+        themeToggle.addEventListener("click", () => {
+            document.body.classList.toggle("dark");
+            const isDark = document.body.classList.contains("dark");
+            localStorage.setItem("theme", isDark ? "dark" : "light");
+            themeToggle.textContent = isDark ? "☀️" : "🌙";
+        });
+
+        menuBtn.addEventListener("click", () => {
+            navMenu.classList.toggle("active");
+        });
+
+        navMenu.querySelectorAll("a").forEach(link => {
+            link.addEventListener("click", () => {
+                navMenu.classList.remove("active");
+            });
+        });
+    </script>
+</body>
+</html>
+</footer>
+      
